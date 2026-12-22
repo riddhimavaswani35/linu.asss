@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Linux & Shell Assignments (1 to 14) - Riddhima Vaswani</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f9;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Header Section */
+    .header {
+      background-color: #064e3b;
+      color: #ffffff;
+      padding: 22px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 14px;
+      color: #a7f3d0;
+    }
+
+    /* Top Question Jump Grid (Q1 to Q14) */
+    .nav-box {
+      background-color: #ffffff;
+      padding: 15px 20px;
+      border-bottom: 2px solid #d1fae5;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-box a {
+      display: inline-block;
+      text-decoration: none;
+      background-color: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 6px 13px;
+      margin: 3px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .nav-box a:hover {
+      background-color: #059669;
+      color: #ffffff;
+    }
+
+    /* Main Content Container */
+    .container {
+      max-width: 1000px;
+      margin: 25px auto;
+      padding: 0 15px;
+    }
+
+    /* Assignment Card */
+    .assignment-card {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid #059669;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .q-number {
+      display: inline-block;
+      background-color: #d1fae5;
+      color: #065f46;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .question-text {
+      font-size: 18px;
+      margin: 10px 0 16px 0;
+      color: #0f172a;
+    }
+
+    /* Two-Column Box for Script & Output */
+    .row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .col-script {
+      flex: 1.2;
+      min-width: 280px;
+    }
+
+    .col-output {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .box-title {
+      font-size: 12px;
+      font-weight: bold;
+      color: #475569;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    /* Code Box */
+    pre.script {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 14px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      margin: 0;
+      overflow-x: auto;
+    }
+
+    /* Terminal Output Box */
+    pre.output {
+      background-color: #0f172a;
+      color: #34d399;
+      padding: 14px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      margin: 0;
+      overflow-x: auto;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 18px;
+      background-color: #ffffff;
+      border-top: 1px solid #cbd5e1;
+      font-size: 13px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <h1>Linux & Shell Assignments</h1>
+    <p>By - Riddhima Vaswani | BCA 1st Semester | Dezyne École College</p>
+  </div>
+
+  <!-- Jump Links for All 14 Assignments -->
+  <div class="nav-box">
+    <a href="#q3">Q3</a>
+    <a href="#q4">Q4</a>
+    <a href="#q5">Q5</a>
+    <a href="#q6">Q6</a>
+    <a href="#q7">Q7</a>
+    <a href="#q8">Q8</a>
+    <a href="#q9">Q9</a>
+    <a href="#q10">Q10</a>
+    <a href="#q11">Q11</a>
+    <a href="#q12">Q12</a>
+    <a href="#q13">Q13</a>
+    <a href="#q14">Q14</a>
+  </div>
+
+  <div class="container">
+
+
+    <div class="assignment-card" id="q3">
+      <span class="q-number">ASSIGNMENT 3</span>
+      <h2>Q Write a shell script to input a three digit number and print sum of 
+its digits. </h2>
+      <h2 class="question-text"></h2>
+      <div class="row">
+        <div class="col-script">
+          <div class="box-title">Shell Script (Assignment-3.sh)</div>
+          <pre class="script">
+            echo "Enter Three Digit Number" 
+read number 
+sum=0 
+while [ $number -gt 0 ] 
+do 
+digit=$((number%10)) 
+sum=$((sum+digit)) 
+number=$((number/10)) 
+done 
+echo "Sum of Three Digit Number is $sum"
+</pre>
+        </div>
+        <div class="col-output">
+          <div class="box-title">Output</div>
+          <pre class="output">$ ./Assignment-3.sh
+Enter Three Digit Number
+378
+sum of three Digit Number is 18
+
+
+</pre>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="assignment-card" id="q4">
+      <span class="q-number">ASSIGNMENT 4</span>
+
+      <h2 class="question-text">Q Write a shell script to marks of a student in 3 subjects and display 
+his percentage..</h2>
+      <div class="row">
+        <div class="col-script">
+          <div class="box-title">Shell Script (Assignment-3.sh)</div>
+          <pre class="script">
+            echo "Subject One Marks" 
+read m1 
+echo "Subject Two Marks" 
+read m2 
+echo "Subject Three Marks" 
+read m3 
+total=$((m1+m2+m3)) 
+percentage=$((total*100/300)) 
+echo "Total Marks are $total" 
+echo "Percentage is $percentage %" 
+
+</pre>
+        </div>
+        <div class="col-output">
+          <div class="box-title">Output</div>
+          <pre class="output">$ <div class="Assignment-4.sh">
+        subject one marks
+        90
+        Subject of two Marks
+        95
+        Subject of three Marks
+        90
+        Total Marks are 275
+        Percentage is 91%
+        </pre>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="assignment-card" id="q5">
+      <span class="q-number">ASSIGNMENT 5</span>
+      <!-- ENTER YOUR QUESTION 3 BELOW -->
+      <h2 class="question-text">Q - Write a shell script to input two numbers and print largest of 
+them. </h2>
+      <div class="row">
+        <div class="col-script">
+          <div class="box-title">Shell Script (Assignment-5.sh)</div>
+          <pre class="script">
+            echo "Enter First Number"read a 
+echo "Enter Second Number" 
+read b 
+if [ $a -gt $b ] 
+then 
+echo "$a is a Largest Number" 
+else 
+echo "$b is a Largest Number" 
+fi 
+          </pre>
+        </div>
+        <div class="col-output">
+          <div class="box-title">Output</div>
+          <pre class="output">$ <div class="Assignment-5.sh">
+          <Assignment-5 class="sh"></Assignment-5>
+          Enter  First Number
+          67
+          Enter Second Number
+          12
+          67 is a largest Number
+</pre>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="assignment-card" id="q6">
+      <span class="q-number">ASSIGNMENT 6</span>
+
+      <h2 class="question-text">Q Write a shell script to accept the age of three students and find 
+out the difference between the age of eldest and youngest student. </h2>
+      <div class="row">
+        <div class="col-script">
+          <div class="box-title">Shell Script (Assignment-6.sh)</div>
+          <pre class="script">
+          echo "Enter Age of first student" 
+read a 
+echo “Enter Age of second student” 
+read b 
+echo “Enter Age of third student” 
+read c 
+if [ $a -gt $b ] && [ $a -gt $c ] 
+then 
+eldest=$a 
+elif [ $b -gt $a ] && [ $b -gt $c ] 
+then 
+eldest=$b 
+else 
+fi 
+eldest=$c 
+if [ $a -lt $b ] && [ $a -lt $c ] 
+then 
+youngest=$a 
+elif [ $b -lt $a ] && [ $b -lt $c ] 
+then 
+youngest=$b 
+else
+youngest=$c 
+fi 
+difference=$((eldest-youngest)) 
+echo "Youngest Age is $youngest" 
+echo "Eldest Age is $eldest" 
+echo "Difference is $difference"
+        </pre>
+        </div>
+        <div class="col-output">
+          <div class="box-title">Output</div>
+          <pre class="output">$ ./Assignment 6.sh
+          Enter Age of First student 
+          12
+          Enter Age of second Student
+          13
+          Enter the Age of Third student
+          14
+          Youngest age is 12
+          Eledest age is 14
+          Difference is 2
+        </pre>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="assignment-card" id="q7">
+      <span class="q-number">ASSIGNMENT 7</span>
+      <!-- ENTER YOUR QUESTION 7 BELOW -->
+      <h2 class="question-text">Q Write a shell script to accept an operator and two numbers from 
+the user and display result accordingly</h2>
+      <div class="row">
+        <div class="col-script">
+          <div class="box-title">Shell Script (Assignment-7.sh)</div>
+          <pre class="script">
+          echo "Enter First Number" 
+read a 
+echo "Enter Second Number" 
+read b 
+echo "Enter Operator (+,-,/,*)" 
+read op 
+case $op in 
++) 
+result=$((a+b)) 
+;; -) 
+/) 
+\*) 
+*) 
+result=$((a-b)) 
+;; 
+result=$((a/b)) 
+;; 
+result=$((a*b)) 
+;; 
+echo "Invalid Operator" 
+;; 
+esac 
+echo "Result for ($op) is $result" 
+
+        </pre>
+        </div>
+        <div class="col-output">
+          <div class="box-title">Output</div>
+          <pre class="output">$ ./Assignment-7.sh
+            Enter First Number
+            13
+            Enter second Number
+            20
+            Enter operator(+,-,/,*)
+            +
+            Result for(+) is 33
+</pre>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="assignment-card" id="q8">
+      <span class="q-number">ASSIGNMENT 8</span>
+      <!-- ENTER YOUR QUESTION 8 BELOW -->
+      <h2 class="question-text">Q- Write a shell script to input a number and print its factorial.</h2>
+      <div class="row">
+        <div class="col-script">
+          <div class="box-title">Shell Script (Assignment-8.sh)</div>
+          <pre class="script">
+            echo "Enter a Number" 
+read num 
+i=1 
+fact=1 
+while [ $i -le $num ] 
+do 
+fact=$((fact*i)) 
+i=$((i+1)) 
+done 
+echo "Factorial of $num is $fact" 
+OUTPUT
+          </pre>
+        </div>
+        <div class="col-output">
+          <div class="box-title">Output</div>
+          <pre class="output">$ ./Assignment-8.sh
+          Enter a Number
+          5
+          Factorial of 5 is 120
+        </pre>
+      </div>
+    </div>
+
+    
+    <div class="assignment-card" id="q9">
+      <span class="q-number">ASSIGNMENT 9</span>
+      <!-- ENTER YOUR QUESTION 7 BELOW -->
+      <h2 class="question-text">Q Write a shell script to input a number and print its reverse.</h2>
+      <div class="row">
+        <div class="col-script">
+          <div class="box-title">Shell Script (Assignment-9.sh)</div>
+          <pre class="script">
+            echo "Enter a Number" 
+read num 
+rev=0 
+temp=$num 
+while [ $num -gt 0 ] 
+do 
+digit=$((num%10)) 
+rev=$((rev*10+digit)) 
+num=$((num/10)) 
+done 
+echo "Reverse of $temp is $rev" 
+
+          </pre>
+        <div class="col-output">
+          <div class="box-title">Output</div>
+          <pre class="output">$ <div class="Assignment9.sh">
+            Enter Three Digit Number
+            765
+            Sum of Three Digit Number is 18
+            
+          
+
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="assignment-card" id="q10">
+      <span class="q-number">ASSIGNMENT 10</span>
+      <!-- ENTER YOUR QUESTION 8 BELOW -->
+      <h2 class="question-text">Q Write a shell script to input 10 numbers in an array and sort them 
+in ascending order. </h2>
+      <div class="row">
+        <div class="col-script">
+          <div class="box-title">Shell Script (Assignment-10.sh)</div>
+          <pre class="script">
+
+            echo "Enter 10 Numbers" 
+for ((i=0; i<10; i++)) 
+do 
+read arr[$i] 
+done 
+for ((i=0; i<10; i++)) 
+do 
+for((j=0; j<9-i; j++)) 
+do 
+if [ ${arr[$j]} -gt ${arr[$((j+1))]} ] 
+then 
+temp=${arr[$j]} 
+arr[$j]=${arr[$((j+1))]} 
+arr[$((j+1))]=$temp 
+fi 
+done 
+done 
+for value in "${arr[@]}" 
+do 
+echo -n "$value " 
+done
+          </pre>
+        <div class="col-output">
+          <div class="box-title">Output</div>
+          <pre class="output">$ ./Assignment-10.sh
+          Enter 10 Numbers
+          9
+          8
+          7
+          6
+          5
+          4
+          3
+          2
+          1
+          0
+          0 1 2 3 4 5 6 7 8 9 
+        </pre>
+        </div>
+      </div>
+    
+    <div class="assignment-card" id="q11">
+      <span class="q-number">ASSIGNMENT 11</span>
+      <!-- ENTER YOUR QUESTION 9 BELOW -->
+      <h2 class="question-text">Q Write a shell script to input 10 numbers in an array and find the 
+count of prime numbers.</h2>
+      <div class="row">
+        <div class="col-script">
+          <div class="box-title">Shell Script (Assignment-11.sh)</div>
+          <pre class="script">
+            echo "Enter 10 Numbers" 
+for ((i=0; i<10; i++)) 
+do 
+read arr[$i] 
+done 
+for ((i=0; i<10; i++)) 
+do 
+num=${arr[$i]} 
+flag=0 
+if [ $num -lt 2 ] 
+then 
+flag=1 
+else 
+for ((j=2; j*j<=num; j++)) 
+do 
+if [ $((num%j)) -eq 0 ] 
+then 
+flag=1 
+break 
+fi 
+done
+fi 
+if [ $flag -eq 0 ] 
+then 
+count=$((count+1)) 
+fi 
+done 
+echo"Total Prime Numbers are :$count"
+
+</pre>
+        </div>
+        <div class="col-output">
+          <div class="box-title">Output</div>
+          <pre class="output">$ ./Assignment-11.sh
+Enter 10 Numbers
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+Total Prime Numbers are : 5
+</pre>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="assignment-card" id="q12">
+      <span class="q-number">ASSIGNMENT 10</span>
+      <!-- ENTER YOUR QUESTION 10 BELOW -->
+      <h2 class="question-text">Write a shell script to concatenate two strings. </h2>
+
+    </pre>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="assignment-card" id="q12">
+      <span class="q-number">ASSIGNMENT 12</span>
+      
+      <h2 class="question-text">Q- Write a shell script to concatenate two strings. </h2>
+      <div class="row">
+        <div class="col-script">
+          <div class="box-title">Shell Script (Assignment-12.sh)</div>
+          <pre class="script">
+          echo "Enter First String" 
+read str1 
+echo "Enter Second String" 
+read str2 
+result="$str1 $str2" 
+echo "Concated String is $result”   
+          </pre>
+        </div>
+</pre>
+        </div>
+        <div class="col-output">
+          <div class="box-title">Output</div>
+          <pre class="output">$ ./Assignment-12.sh>
+          Enter First String 
+          Riddhima
+          Enter Second String 
+           Vaswani
+           Concate string is Riddhima Vaswani
+        </pre>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="assignment-card" id="q13">
+      <span class="q-number">ASSIGNMENT 13</span>
+      
+      <h2 class="question-text">Q Write a shell script to convert a string into upper case and lower 
+case.  </h2>
+      <div class="row">
+        <div class="col-script">
+          <div class="box-title">Shell Script (Assignment-13.sh)</div>
+          <pre class="script">
+            echo "Enter a String" 
+read str 
+upper=${str^^} 
+lower=${str,,} 
+echo "Uppercase = $upper" 
+echo "Lowercase = $lower"
+
+</pre>
+        </div>
+        <div class="col-output">
+          <div class="box-title">Output</div>
+          <pre class="output">$ ./Assignment-13.sh
+           Enter a string
+           RIDDHIMA
+           uppercase =RIDDHIMA
+           Lowercase= riddhima
+       </pre>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="assignment-card" id="q14">
+      <span class="q-number">ASSIGNMENT 14</span>
+      <!-- ENTER YOUR QUESTION 14 BELOW -->
+      <h2 class="question-text">Q Write a shell script to print number is Armstrong or not.</h2>
+      <div class="row">
+        <div class="col-script">
+          <div class="box-title">Shell Script (Assignment-14.sh)</div>
+          <pre class="script">
+            echo "Enter a Number" 
+read num 
+temp=$num 
+sum=0 
+len=${#num} 
+while [ $temp -gt 0 ] 
+do 
+digit=$((temp%10)) 
+power=$((digit**len)) 
+sum=$((sum+power)) 
+temp=$((temp/10)) 
+done 
+if [ $sum -eq $num ] 
+then 
+echo "$num is an Armstrong Number" 
+else 
+echo "$num is not an Armstrong Number" 
+fi 
+
+          </pre>
+        </div>
+        <div class="col-output">
+          <div class="box-title">Output</div>
+          <pre class="output">$ ./Assignment-14.sh
+         Enter a Number
+         123
+         123 is not an Armstrong Number
+         Enter a Number
+         370 is a an armstrong Number 
+        </pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ASSIGNMENT 13 ================= -->
+    <div class="assignment-card" id="q13">
+      <span class="q-number">ASSIGNMENT 13</span>
+      <!-- ENTER YOUR QUESTION 13 BELOW -->
+      <h2 class="question-text">Write a shell script to check whether a file exists or not.</h2>
+      <div class="row">
+        <div class="col-script">
+          <div class="box-title">Shell Script (Assignment-13.sh)</div>
+          <pre class="script">echo "Enter filename:"
+read fname
+if [ -f "$fname" ]
+then
+    echo "$fname exists"
+else
+    echo "$fname does not exist"
+fi</pre>
+        </div>
+        <div class="col-output">
+          <div class="box-title">Output</div>
+          <pre class="output">$ ./Assignment-13.sh
+Enter filename:
+notes.txt
+notes.txt exists</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ASSIGNMENT 14 ================= -->
+    <div class="assignment-card" id="q14">
+      <span class="q-number">ASSIGNMENT 14</span>
+      <!-- ENTER YOUR QUESTION 14 BELOW -->
+      <h2 class="question-text">Write a shell script to count lines, words, and characters in a file.</h2>
+      <div class="row">
+        <div class="col-script">
+          <div class="box-title">Shell Script (Assignment-14.sh)</div>
+          <pre class="script">echo "Enter filename:"
+read file
+echo "Lines: $(wc -l < $file)"
+echo "Words: $(wc -w < $file)"
+echo "Characters: $(wc -c < $file)"</pre>
+        </div>
+        <div class="col-output">
+          <div class="box-title">Output</div>
+          <pre class="output">$ ./Assignment-14.sh
+Enter filename:
+notes.txt
+Lines: 4
+Words: 22
+Characters: 135</pre>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    &copy; 2026 Riddhima Vaswani. All rights reserved.
+  </div>
+
+</body>
+</html>
